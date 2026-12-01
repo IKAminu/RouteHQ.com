@@ -1,10 +1,18 @@
 {
-  "description": "RouteHQ helps travel agencies manage enquiries, bookings, payments, traveller details and daily operations in one connected workspace.",
+  "title": "RouteHQ | Travel Agency Management Software",
+  "description": "Run your travel agency with clarity. RouteHQ connects enquiries, customer records, packages, bookings, traveller operations, payments and supplier obligations in one workspace.",
+  "language": "en",
   "robots": {
     "index": false
   },
+  "icons": {
+    "icon": "/favicon.png"
+  },
   "accessibility": {
-    "addBypassLinks": false,
+    "addBypassLinks": true,
     "ignoreReducedMotion": false
+  },
+  "customScripts": {
+    "headEnd": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js\" defer></script>\\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js\" defer></script>\\n<script src=\"https://unpkg.com/lenis@1.3.17/dist/lenis.min.js\" defer></script>\\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js\" defer></script>"
   }
 }
