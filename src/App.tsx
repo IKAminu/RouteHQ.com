@@ -116,8 +116,10 @@ function ProductStory() {
         ease: 'none',
         scrollTrigger: {
           trigger: root.current,
+          pin: root.current.querySelector('.story-stage'),
           start: 'top top+=76',
           end: 'bottom bottom',
+          pinSpacing: false,
           scrub: 1,
           invalidateOnRefresh: true,
         },
