@@ -102,6 +102,19 @@ function ThreeAccent() {
   return <div ref={host} className="three-scene absolute -inset-[8%] -z-10 pointer-events-none" aria-hidden="true" />;
 }
 
+function HeroSection() {
+  return <section className="hero-section relative flex items-center px-6 md:px-12 xl:px-20" aria-label="RouteHQ introduction">
+    <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 py-20 lg:grid-cols-[1fr_.8fr] xl:gap-24">
+      <div className="hero-copy relative z-10">
+        <h1 className="max-w-[700px] text-[52px] font-medium leading-[1.07] tracking-[-3px] md:text-[68px] xl:text-[76px]">Run your travel<br className="hidden xl:block" /> agency with<br className="hidden xl:block" /> <span className="relative inline-block text-[#68764e]">clarity.<svg viewBox="0 0 240 15" className="absolute -bottom-2 left-0 w-full" fill="none" aria-hidden="true"><path d="M3 11C65 1 160 1 235 7" stroke="#f47721" strokeWidth="3" strokeLinecap="round" /></svg></span></h1>
+        <p className="mt-8 max-w-[390px] text-base leading-7 text-[#62665b]">One connected workspace for your customers, bookings, payments and operations.</p>
+        <div className="mt-8 flex flex-wrap items-center gap-5"><Button>Book a demo</Button><a href="#platform" className="inline-flex min-h-12 items-center gap-3 text-sm font-semibold">Explore the platform <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div className="hero-art relative hidden min-h-[390px] items-center justify-center lg:flex" aria-hidden="true"><div className="absolute aspect-square w-[78%] rounded-full bg-[#e9eddd]" /><div className="hero-art-ring absolute aspect-square w-[92%] rounded-full border border-[#d8dfca]" /><div className="relative z-10 w-[86%] rotate-[-5deg] rounded-lg border border-[#d4d6ce] bg-[#f8f9f6] p-2 shadow-[0_30px_70px_#27311c1a]"><div className="h-2 rounded-t bg-[#e5e8df]" /><div className="grid grid-cols-[.7fr_1.3fr] gap-2 p-3"><div className="space-y-2"><div className="h-3 w-3/4 rounded bg-[#dce3d3]" /><div className="h-2 rounded bg-[#e8ebe3]" /><div className="h-2 w-4/5 rounded bg-[#e8ebe3]" /><div className="h-2 rounded bg-[#e8ebe3]" /></div><div className="space-y-2"><div className="grid grid-cols-3 gap-2"><div className="h-12 rounded bg-[#e9eddf]" /><div className="h-12 rounded bg-[#e9eddf]" /><div className="h-12 rounded bg-[#f7e4d5]" /></div><div className="h-24 rounded bg-[#e9eddf]" /></div></div></div><span className="absolute bottom-[8%] right-[5%] size-16 rounded-full bg-[#f47721] shadow-lg" /></div>
+    </div>
+  </section>;
+}
+
 function ProductStory() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -110,17 +123,16 @@ function ProductStory() {
     const ScrollTrigger = w.ScrollTrigger;
     if (!root.current || !gsap || !ScrollTrigger || window.matchMedia('(max-width: 1023px), (prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
-    const stage = root.current.querySelector('.story-stage');
     const context = gsap.context(() => {
       gsap.to(root.current, {
         '--progress': 1,
         ease: 'none',
         scrollTrigger: {
           trigger: root.current,
-          pin: stage,
+          pin: root.current.querySelector('.showcase-stage'),
           start: 'top top+=76',
-          end: '+=900',
-          scrub: 1.15,
+          end: '+=420',
+          scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -128,19 +140,14 @@ function ProductStory() {
     }, root);
     return () => context.revert();
   }, []);
-  return <section ref={root} className="product-story relative" aria-label="Introducing the RouteHQ workspace">
-    <div className="story-stage relative mx-auto max-w-[1440px]">
-      <div className="hero-copy relative z-10 px-6 pt-16 md:px-12 lg:absolute lg:left-0 lg:top-14 lg:w-[49%] lg:pt-0 xl:px-20">
-        
-        <h1 className="max-w-[600px] text-[52px] font-medium leading-[1.07] tracking-[-3px] md:text-[68px] xl:text-[76px]">Run your travel<br className="hidden xl:block" /> agency with<br className="hidden xl:block" /> <span className="relative inline-block text-[#68764e]">clarity.<svg viewBox="0 0 240 15" className="absolute -bottom-2 left-0 w-full" fill="none" aria-hidden="true"><path d="M3 11C65 1 160 1 235 7" stroke="#f47721" strokeWidth="3" strokeLinecap="round" /></svg></span></h1>
-        <p className="mt-8 max-w-[370px] text-base leading-7 text-[#62665b]">One connected workspace for your customers, bookings, payments and operations.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-5"><Button>Book a demo</Button><a href="#platform" className="inline-flex min-h-12 items-center gap-3 text-sm font-semibold">Explore the platform <span aria-hidden="true">↓</span></a></div>
-        
-      </div>
-      <div className="product-visual relative z-20 mx-5 my-12 lg:absolute lg:m-0"><div className="absolute -inset-x-6 -inset-y-12 -z-10 flex items-center justify-center overflow-hidden"><div className="aspect-square w-[83%] rounded-full bg-[#e9eddd]" /></div><ThreeAccent /><div className="monitor-screen relative"><Dashboard /><div className="monitor-chin flex h-8 items-center justify-center rounded-b-lg bg-[#343a31] text-[10px] font-bold tracking-wider text-[#cdd0c4]">routehq</div></div><div className="monitor-stand mx-auto h-16 w-24 bg-gradient-to-r from-[#a5a99f] via-[#e0e2d9] to-[#a9ada3]" /><div className="monitor-foot mx-auto h-2 w-44 rounded-[50%] bg-[#b8bcb0] shadow-lg" /></div>
-      
-      <div className="showcase-copy relative z-10 px-6 pb-20 lg:absolute lg:right-[5%] lg:top-[170px] lg:w-[34%] lg:px-0 lg:pb-0">
-        <h2 className="text-4xl font-medium leading-[1.12] tracking-[-1.8px] md:text-[48px]">Your whole operation.<br />In one clear view.</h2><p className="mt-6 text-base leading-7 text-[#62665b]">From the first enquiry to the final payment, keep your team, customers and bookings connected in one workspace built for travel agencies.</p><div className="mt-7 flex flex-wrap gap-2">{['Less switching', 'More visibility', 'Better handovers'].map(t => <span key={t} className="rounded border border-[#d8ddcc] px-3 py-2 text-xs text-[#505b42]">{t}</span>)}</div>
+  return <section ref={root} id="product-showcase" className="product-story relative" aria-label="The RouteHQ workspace">
+    <div className="showcase-stage mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-16 md:px-12 lg:grid-cols-[1.12fr_.88fr] lg:gap-16 lg:px-16 xl:gap-24 xl:px-20">
+      <div className="product-visual relative z-10 mx-auto w-full max-w-[760px]"><div className="absolute -inset-x-6 -inset-y-12 -z-10 flex items-center justify-center overflow-hidden"><div className="aspect-square w-[83%] rounded-full bg-[#e9eddd]" /></div><ThreeAccent /><div className="monitor-screen relative"><Dashboard /><div className="monitor-chin flex h-8 items-center justify-center rounded-b-lg bg-[#343a31] text-[10px] font-bold tracking-wider text-[#cdd0c4]">routehq</div></div><div className="monitor-stand mx-auto h-16 w-24 bg-gradient-to-r from-[#a5a99f] via-[#e0e2d9] to-[#a9ada3]" /><div className="monitor-foot mx-auto h-2 w-44 rounded-[50%] bg-[#b8bcb0] shadow-lg" /></div>
+      <div className="showcase-copy relative z-10 max-w-[510px] lg:justify-self-end">
+        <p className="mb-5 text-xs font-semibold uppercase tracking-[.16em] text-[#68764e]">THE ROUTEHQ WORKSPACE</p>
+        <h2 className="text-4xl font-medium leading-[1.12] tracking-[-1.8px] md:text-[48px]">Your whole operation.<br />In one clear view.</h2>
+        <p className="mt-6 text-base leading-7 text-[#62665b]">From the first enquiry to the final payment, keep your team, customers and bookings connected in one workspace built for travel agencies.</p>
+        <div className="mt-7 flex flex-wrap gap-2">{['Less switching', 'More visibility', 'Better handovers'].map(t => <span key={t} className="rounded border border-[#d8ddcc] px-3 py-2 text-xs text-[#505b42]">{t}</span>)}</div>
       </div>
     </div>
   </section>;
@@ -175,6 +182,7 @@ export default function App() {
   return <div className="min-w-0">
     <header className="sticky top-0 z-50 border-b border-[#dddcd1] bg-[#f8f7f1]/95 backdrop-blur-md"><div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-6 px-6 md:px-12 xl:px-20"><Logo /><nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">{nav.map(([text, href]) => <a key={href} href={href} className="py-3 text-sm text-[#515447] transition hover:text-[#bd4e08]">{text}</a>)}</nav><div className="hidden items-center gap-6 lg:flex"><a className="py-3 text-sm font-medium" href="mailto:hello@routehq.com?subject=RouteHQ%20login%20access" target="_blank" rel="noreferrer">Log in <Arrow /></a><Button dark>Book a demo</Button></div><button onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-nav" className="flex size-11 items-center justify-center rounded border border-[#d8d9ce] text-xl lg:hidden">{menu ? '×' : '☰'}</button></div>{menu && <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-[#dddcd1] px-6 pb-6 lg:hidden">{[...nav, ['Log in', 'mailto:hello@routehq.com?subject=RouteHQ%20login%20access'], ['Book a demo', '#contact']].map(([text, href]) => <a key={text} onClick={() => setMenu(false)} href={href} className="block border-b border-[#e3e2d8] py-3 text-sm">{text} <span className="float-right">↗</span></a>)}</nav>}</header>
     <main>
+      <HeroSection />
       <ProductStory />
       <section id="platform" className="bg-[#252b24] px-6 py-24 text-[#f5f5ed] md:px-12 lg:py-28 xl:px-20"><div className="mx-auto max-w-[1280px]"><div className="reveal grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-24"><div><Label light>Built for the moving parts</Label><h2 className="max-w-[640px] text-4xl font-medium leading-[1.12] tracking-[-1.8px] md:text-[52px]">Everything in its place.<br /><span className="text-[#bdc9a9]">Nothing falling through.</span></h2></div><p className="self-end text-base leading-7 text-[#c4cbbd]">RouteHQ brings the moving parts of your travel business into one organised system. Your team gets the context it needs, and you get a clearer picture of what is happening.</p></div>
         <div className="reveal mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20"><div role="tablist" aria-label="Platform capabilities" className="border-t border-[#4b5145]">{capabilities.map(([n,title],i) => <button key={n} role="tab" id={`cap-${i}`} aria-selected={active === i} aria-controls="capability-panel" tabIndex={active === i ? 0 : -1} onClick={() => setActive(i)} onKeyDown={e => { if (['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key)) { e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? capabilities.length - 1 : (active + (['ArrowUp','ArrowLeft'].includes(e.key) ? capabilities.length - 1 : 1)) % capabilities.length; setActive(next); document.getElementById(`cap-${next}`)?.focus(); } }} className={`flex min-h-[76px] w-full items-center gap-5 border-b border-[#4b5145] text-left transition ${active === i ? 'text-[#ffa25e]' : 'text-[#e0e4d8] hover:text-white'}`}><span className="text-xs text-[#b5bfaa]">{n}</span><span className="text-xl font-medium tracking-tight">{title}</span><span className="ml-auto text-xl">{active === i ? '↗' : '+'}</span></button>)}</div>
