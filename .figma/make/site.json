@@ -1,0 +1,10 @@
+{
+  "description": "RouteHQ helps travel agencies manage enquiries, bookings, payments, traveller details and daily operations in one connected workspace.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
