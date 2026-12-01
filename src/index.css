@@ -107,6 +107,11 @@
   line-height: 1;
   letter-spacing: .12em;
   box-shadow: 0 3px 7px #54210f45;
+  z-index: 40;
+}
+.popular-ribbon-label {
+  display: inline-block;
+  transform: translateX(20%);
 }
 .popular-ribbon::before,
 .popular-ribbon::after {
