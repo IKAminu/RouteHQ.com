@@ -6,7 +6,7 @@
     "index": false
   },
   "icons": {
-    "icon": "/favicon.png"
+    "icon": "./favicon.png"
   },
   "accessibility": {
     "addBypassLinks": true,
