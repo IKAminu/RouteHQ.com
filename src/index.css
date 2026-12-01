@@ -36,7 +36,7 @@
 .product-visual { perspective: 1500px; }
 .monitor-screen { transform-style: preserve-3d; }
 .product-story { height: 200svh; --progress: 0; }
-.story-stage { position: sticky; top: 76px; height: calc(100svh - 76px); min-height: 650px; max-height: 900px; overflow: hidden; }
+.story-stage { position: relative; height: calc(100svh - 76px); min-height: 650px; max-height: 900px; overflow: hidden; }
 .hero-copy { opacity: calc(1 - var(--progress) * 2.6); transform: translateY(calc(var(--progress) * -55px)); pointer-events: auto; }
 .product-visual { width: 58%; left: 47%; top: 130px; transform: translateX(calc(var(--progress) * -76%)) translateY(calc(var(--progress) * 25px)) scale(calc(1 - var(--progress) * .03)); will-change: transform; }
 .monitor-screen { transform: perspective(1400px) rotateY(calc(-7deg + var(--progress) * 7deg)) rotateX(calc(2deg - var(--progress) * 2deg)); border: calc(var(--progress) * 7px) solid #30372c; border-bottom: 0; border-radius: 12px; box-shadow: 10px 25px 45px #27311c16; }
