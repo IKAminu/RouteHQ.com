@@ -6,8 +6,11 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { background: #f8f7f1; color: #292d24; -webkit-font-smoothing: antialiased; }
+  html { margin: 0; padding: 0; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; padding: 0; min-height: 100%; background: #f8f7f1; color: #292d24; -webkit-font-smoothing: antialiased; }
+  #root { margin: 0; padding: 0; min-height: 100vh; }
+  #root > div:first-child { margin-top: 0; padding-top: 0; }
+  #root > div:first-child > header:first-child { top: 0; margin-top: 0; }
   button, a, input, select { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
   ::selection { background: #f7b783; color: #252b24; }
@@ -95,11 +98,15 @@
 }
 
 
-/* The Growth ribbon is intentionally clipped by its own plan card, like a corner wrap. */
+/* Growth plan corner ribbon: centered lettering, layered above the card outline. */
 .popular-ribbon {
-  border-radius: 3px 3px 1px 1px;
+  border-radius: 2px;
   transform-origin: center;
-  box-shadow: 0 3px 7px #54210f35;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: .12em;
+  box-shadow: 0 3px 7px #54210f45;
 }
 .popular-ribbon::before,
 .popular-ribbon::after {
