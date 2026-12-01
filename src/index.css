@@ -6,7 +6,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { background: #f8f7f1; color: #292d24; -webkit-font-smoothing: antialiased; }
   button, a, input, select { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
@@ -35,30 +35,37 @@
 .monitor-chin, .monitor-stand, .monitor-foot { display: none; }
 .product-visual { perspective: 1500px; }
 .monitor-screen { transform-style: preserve-3d; }
-.hero-section { min-height: calc(100svh - 76px); }
-.hero-art-ring { animation: hero-ring-turn 38s linear infinite; }
-@keyframes hero-ring-turn { to { transform: rotate(360deg); } }
-.product-story { --progress: 0; }
-.showcase-stage { min-height: calc(100svh - 76px); }
+.product-story { height: 200svh; --progress: 0; }
+.story-stage { position: sticky; top: 76px; height: calc(100svh - 76px); min-height: 650px; max-height: 900px; overflow: hidden; }
+.hero-copy { opacity: calc(1 - var(--progress) * 2.6); transform: translateY(calc(var(--progress) * -55px)); pointer-events: auto; }
+.product-visual { width: 58%; left: 47%; top: 130px; transform: translateX(calc(var(--progress) * -76%)) translateY(calc(var(--progress) * 25px)) scale(calc(1 - var(--progress) * .03)); will-change: transform; }
+.monitor-screen { transform: perspective(1400px) rotateY(calc(-7deg + var(--progress) * 7deg)) rotateX(calc(2deg - var(--progress) * 2deg)); border: calc(var(--progress) * 7px) solid #30372c; border-bottom: 0; border-radius: 12px; box-shadow: 10px 25px 45px #27311c16; }
+.monitor-chin { display: flex; opacity: var(--progress); }
+.monitor-stand, .monitor-foot { display: block; opacity: var(--progress); }
+.showcase-copy { opacity: max(0, calc((var(--progress) - .55) * 2.25)); transform: translateY(calc((1 - var(--progress)) * 40px)); pointer-events: none; }
 @media (min-width: 1024px) {
-  .product-story { min-height: calc(100svh - 76px); }
-  .showcase-stage { height: calc(100svh - 76px); min-height: 700px; }
-  .product-visual { transform: translateY(calc(var(--progress) * -8px)) scale(calc(1 - var(--progress) * .025)); transform-origin: center; will-change: transform; }
-  .monitor-screen { transform: perspective(1400px) rotateY(calc(-7deg + var(--progress) * 7deg)) rotateX(calc(2deg - var(--progress) * 2deg)); border: calc(var(--progress) * 7px) solid #30372c; border-bottom: 0; border-radius: 12px; box-shadow: 10px 25px 45px #27311c16; }
-  .monitor-chin { display: flex; }
-  .monitor-stand, .monitor-foot { display: block; }
-  .showcase-copy { opacity: calc(.72 + var(--progress) * .28); transform: translateY(calc((1 - var(--progress)) * 16px)); }
+  .story-stage { height: calc(100svh - 76px); }
+  .product-visual { width: 58%; left: 47%; top: 130px; }
 }
-@media (min-width: 1024px) and (min-height: 900px) {
-  .hero-section { min-height: calc(100svh - 76px); }
-  .showcase-stage { height: calc(100svh - 76px); }
+@media (max-width: 1023px) {
+  .product-story { height: auto; min-height: 0; }
+  .story-stage { position: relative; top: auto; height: auto; min-height: 0; max-height: none; overflow: visible; display: grid; gap: 24px; padding: 64px 24px; }
+  .hero-copy, .showcase-copy, .product-visual { position: relative; inset: auto; width: auto; max-width: none; opacity: 1; transform: none; pointer-events: auto; }
+  .product-visual { grid-row: 2; margin: 28px 12px; }
+  .showcase-copy { grid-row: 3; }
+  .hero-copy { grid-row: 1; }
+  .monitor-screen { transform: none; }
+  .monitor-chin, .monitor-stand, .monitor-foot { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-art-ring { animation: none; }
-  .product-story { min-height: 0; }
-  .showcase-stage { height: auto; min-height: 0; }
-  .product-visual, .showcase-copy { opacity: 1; transform: none; }
+  .product-story { height: auto; }
+  .story-stage { position: relative; top: auto; height: auto; min-height: 0; max-height: none; display: grid; gap: 24px; padding: 64px 24px; }
+  .hero-copy, .showcase-copy, .product-visual { position: relative; inset: auto; width: auto; max-width: none; opacity: 1; transform: none; }
+  .product-visual { grid-row: 2; margin: 28px 12px; }
+  .showcase-copy { grid-row: 3; }
+  .hero-copy { grid-row: 1; }
   .monitor-screen { transform: none; }
+  .monitor-chin, .monitor-stand, .monitor-foot { opacity: 1; }
   .reveal { opacity: 1; transform: none; }
 }
 @media (max-width: 639px) {
