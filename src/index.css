@@ -38,14 +38,14 @@
 .product-story { height: 200svh; --progress: 0; }
 .story-stage { position: relative; height: calc(100svh - 76px); min-height: 650px; max-height: 900px; overflow: hidden; }
 .hero-copy { opacity: calc(1 - var(--progress) * 2.6); transform: translateY(calc(var(--progress) * -55px)); pointer-events: auto; }
-.product-visual { width: 58%; left: 47%; top: 130px; transform: translateX(calc(var(--progress) * -76%)) translateY(calc(var(--progress) * 25px)) scale(calc(1 - var(--progress) * .03)); will-change: transform; }
+.product-visual { width: 52%; left: 44%; top: 130px; transform: translateX(calc(var(--progress) * -76%)) translateY(calc(var(--progress) * 25px)) scale(calc(1 - var(--progress) * .03)); will-change: transform; }
 .monitor-screen { transform: perspective(1400px) rotateY(calc(-7deg + var(--progress) * 7deg)) rotateX(calc(2deg - var(--progress) * 2deg)); border: calc(var(--progress) * 7px) solid #30372c; border-bottom: 0; border-radius: 12px; box-shadow: 10px 25px 45px #27311c16; }
 .monitor-chin { display: flex; opacity: var(--progress); }
 .monitor-stand, .monitor-foot { display: block; opacity: var(--progress); }
 .showcase-copy { opacity: max(0, calc((var(--progress) - .55) * 2.25)); transform: translateY(calc((1 - var(--progress)) * 40px)); pointer-events: none; }
 @media (min-width: 1024px) {
   .story-stage { height: calc(100svh - 76px); }
-  .product-visual { width: 58%; left: 47%; top: 130px; }
+  .product-visual { width: 52%; left: 44%; top: 130px; }
 }
 @media (max-width: 1023px) {
   .product-story { height: auto; min-height: 0; }
@@ -92,4 +92,29 @@
 @media (prefers-reduced-motion: reduce) {
   .preview-lines span { animation: none; }
   .three-scene { display: none; }
+}
+
+
+/* The Growth ribbon is intentionally clipped by its own plan card, like a corner wrap. */
+.popular-ribbon {
+  border-radius: 3px 3px 1px 1px;
+  transform-origin: center;
+  box-shadow: 0 3px 7px #54210f35;
+}
+.popular-ribbon::before,
+.popular-ribbon::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid #713018;
+}
+.popular-ribbon::before {
+  left: 0;
+  border-left: 5px solid transparent;
+}
+.popular-ribbon::after {
+  right: 0;
+  border-right: 5px solid transparent;
 }
