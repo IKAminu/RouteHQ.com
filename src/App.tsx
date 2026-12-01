@@ -121,15 +121,16 @@ function ProductStory() {
     const w = window as typeof window & { gsap?: any; ScrollTrigger?: any };
     const gsap = w.gsap;
     const ScrollTrigger = w.ScrollTrigger;
-    if (!root.current || !gsap || !ScrollTrigger || window.matchMedia('(max-width: 1023px), (prefers-reduced-motion: reduce)').matches) return;
+    const section = root.current;
+    if (!section || !gsap || !ScrollTrigger || window.matchMedia('(max-width: 1023px), (prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const context = gsap.context(() => {
-      gsap.to(root.current, {
+      gsap.to(section, {
         '--progress': 1,
         ease: 'none',
         scrollTrigger: {
-          trigger: root.current,
-          pin: root.current.querySelector('.showcase-stage'),
+          trigger: section,
+          pin: section.querySelector('.showcase-stage'),
           start: 'top top+=76',
           end: '+=420',
           scrub: 1,
