@@ -37,7 +37,7 @@
 .monitor-screen { transform-style: preserve-3d; }
 @media (min-width: 1024px) {
   .product-story { height: 1450px; --progress: 0; }
-  .story-stage { position: sticky; top: 84px; height: calc(100svh - 84px); min-height: 650px; max-height: 900px; }
+   .story-stage { position: relative; height: calc(100svh - 84px); min-height: 650px; max-height: 900px; }
   .hero-copy { opacity: calc(1 - var(--progress) * 2.6); transform: translateY(calc(var(--progress) * -55px)); pointer-events: auto; }
   .product-visual { width: 58%; left: 47%; top: 130px; transform: translateX(calc(var(--progress) * -76%)) translateY(calc(var(--progress) * 25px)) scale(calc(1 - var(--progress) * .03)); will-change: transform; }
   .monitor-screen { transform: rotateY(calc(-9deg + var(--progress) * 13deg)) rotateX(calc(3deg - var(--progress) * 3deg)); border: calc(var(--progress) * 9px) solid #30372c; border-bottom: 0; border-radius: 12px; box-shadow: 10px 25px 45px #27311c16; }
@@ -68,4 +68,16 @@
   .product-visual .grid-cols-3 p { font-size: 9px; }
   .product-visual .grid-cols-\[1\.55fr_1fr\] { grid-template-columns: 1fr; }
   .product-visual .grid-cols-\[1\.55fr_1fr\] > div:last-child { display: none; }
+}
+
+.three-scene canvas { display: block; width: 100%; height: 100%; }
+.product-preview { isolation: isolate; }
+.product-preview::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, #ffffffaa, transparent 45%); z-index: -1; }
+.preview-lines { position: absolute; inset: 30px 22px 50px; display: grid; grid-template-columns: 1.1fr .8fr; gap: 9px; opacity: .62; transform: perspective(500px) rotateX(7deg) rotateY(-8deg); }
+.preview-lines span { border: 1px solid #d0d8c5; border-radius: 5px; background: linear-gradient(110deg, #f9faf6 0%, #e5eadc 45%, #f9faf6 80%); background-size: 220% 100%; animation: preview-shimmer 5s ease-in-out infinite; }
+.preview-lines span:nth-child(2), .preview-lines span:nth-child(4) { animation-delay: -2.5s; }
+@keyframes preview-shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .preview-lines span { animation: none; }
+  .three-scene { display: none; }
 }
