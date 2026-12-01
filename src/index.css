@@ -111,7 +111,7 @@
 }
 .popular-ribbon-label {
   display: inline-block;
-  transform: translateX(10%);
+  transform: translateX(12%);
 }
 .popular-ribbon::before,
 .popular-ribbon::after {
