@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: read
+  deployments: read
   pages: write
   id-token: write
 
@@ -15,11 +18,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - name: Check whether the latest commit is already deployed
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deployed_sha="$(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // ""')"
+          if [ "$deployed_sha" = "$GITHUB_SHA" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Latest commit is already deployed."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "A newer commit needs deployment."
+          fi
+
   build:
+    needs: check
+    if: ${{ github.event_name != 'schedule' || needs.check.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -47,6 +73,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: ${{ needs.build.result == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
