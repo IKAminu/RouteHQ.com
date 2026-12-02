@@ -28,13 +28,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          deployed_sha="$(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // ""')"
-          if [ "$deployed_sha" = "$GITHUB_SHA" ]; then
+          deployment="$(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=1" --jq '.[0] | [.id, .sha] | @tsv')"
+          read -r deployment_id deployed_sha <<< "$deployment"
+          deployment_state=""
+          if [ -n "$deployment_id" ]; then
+            deployment_state="$(gh api "repos/${GITHUB_REPOSITORY}/deployments/$deployment_id/statuses?per_page=1" --jq '.[0].state // ""')"
+          fi
+          if [ "$deployed_sha" = "$GITHUB_SHA" ] && [ "$deployment_state" = "success" ]; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "Latest commit is already deployed."
+            echo "Latest commit is already successfully deployed."
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
-            echo "A newer commit needs deployment."
+            echo "A newer or unsuccessfully deployed commit needs deployment."
           fi
 
   build:
