@@ -267,6 +267,7 @@ export default function App() {
           </form>
         </div>
       </section>
+    </main>
     <footer className="bg-[#252b24] px-6 pb-7 pt-16 text-[#e1e5d8] md:px-12 xl:px-20">
       <div className="mx-auto max-w-[1280px]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
