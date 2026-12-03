@@ -186,47 +186,44 @@ export default function App() {
   const [paymentError, setPaymentError] = useState('');
   const [paymentStatus, setPaymentStatus] = useState<null | 'checking' | 'scheduled' | 'attention' | 'error'>(null);
   const [paymentMessage, setPaymentMessage] = useState('');
-  const [testPayment, setTestPayment] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const isTest = params.get('routehq_test') === '1' || params.get('payment_test') === 'return';
-    if (isTest) setTestPayment(true);
-    if (params.get('routehq_test') === '1' && params.get('payment_test') !== 'return') {
-      const requestedPlan = params.get('plan')?.toLowerCase() || 'starter';
-      const selectedPlan = plans.find(item => item.name.toLowerCase() === requestedPlan);
-      if (selectedPlan) setCheckoutPlan(selectedPlan);
-      return;
-    }
-    if (params.get('payment') !== 'return' && params.get('payment_test') !== 'return') return;
+    if (params.get('payment') !== 'return') return;
     const reference = params.get('reference');
     if (!reference) {
       setPaymentStatus('error');
       setPaymentMessage('We could not find your payment reference. Contact RouteHQ with your Paystack receipt.');
       return;
     }
+    let active = true;
     setPaymentStatus('checking');
-    fetch(`https://viohesitrhrtkulcdnqk.supabase.co/functions/v1/${isTest ? 'routehq-payments-test' : 'routehq-payments'}?action=verify`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+    fetch('https://viohesitrhrtkulcdnqk.supabase.co/functions/v1/routehq-payments?action=verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reference }),
     }).then(async response => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'We could not verify your payment yet.');
+      if (!active) return;
       if (data.status === 'scheduled') {
         setPaymentStatus('scheduled');
         setPaymentMessage('Your setup payment is confirmed and your monthly subscription is scheduled. Your first monthly charge is due one month after your setup payment.');
+        window.history.replaceState({}, document.title, window.location.pathname);
       } else if (data.status === 'paid_needs_billing_setup') {
         setPaymentStatus('attention');
         setPaymentMessage('Your setup payment succeeded, but recurring billing needs a manual check. Your payment has been recorded. RouteHQ will help complete the billing setup.');
+        window.history.replaceState({}, document.title, window.location.pathname);
       } else {
         setPaymentStatus('checking');
-        setPaymentMessage('Your payment is being processed. Refresh this page shortly if the status does not update.');
+        setPaymentMessage('Your payment is still being processed. Keep this page open and check again shortly. Do not start another payment.');
       }
-      window.history.replaceState({}, document.title, window.location.pathname);
     }).catch(error => {
+      if (!active) return;
       setPaymentStatus('error');
       setPaymentMessage(error instanceof Error ? error.message : 'Payment verification failed. Keep your Paystack receipt.');
     });
+    return () => { active = false; };
   }, []);
   useEffect(() => {
     if (!menu) return;
@@ -260,7 +257,7 @@ export default function App() {
     setPaymentError('');
     const form = new FormData(event.currentTarget);
     try {
-      const response = await fetch(`https://viohesitrhrtkulcdnqk.supabase.co/functions/v1/${testPayment ? 'routehq-payments-test' : 'routehq-payments'}?action=initialize`, {
+      const response = await fetch('https://viohesitrhrtkulcdnqk.supabase.co/functions/v1/routehq-payments?action=initialize', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           plan: checkoutPlan.name.toLowerCase(),
@@ -281,12 +278,11 @@ export default function App() {
   if (paymentStatus) return <main className="grid min-h-screen place-items-center bg-[#f8f7f1] px-6 py-16 text-[#252b24]">
     <section className="w-full max-w-[620px] rounded-xl border border-[#d7dacd] bg-white p-8 shadow-sm md:p-12">
       <Logo />
-      <p className="mt-12 text-xs font-semibold uppercase tracking-[.16em] text-[#68764e]">{testPayment ? 'ROUTEHQ TEST PAYMENT' : 'ROUTEHQ PAYMENT'}</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight">{testPayment ? (paymentStatus === 'checking' ? 'Checking test transaction' : paymentStatus === 'scheduled' ? 'Test payment verified' : paymentStatus === 'attention' ? 'Test payment needs attention' : 'Test verification failed') : paymentStatus === 'checking' ? 'Confirming your payment' : paymentStatus === 'scheduled' ? 'Payment confirmed' : paymentStatus === 'attention' ? 'Setup payment received' : 'Payment status needs attention'}</h1>
+      <p className="mt-12 text-xs font-semibold uppercase tracking-[.16em] text-[#68764e]">ROUTEHQ PAYMENT</p>
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight">{paymentStatus === 'checking' ? 'Confirming your payment' : paymentStatus === 'scheduled' ? 'Payment confirmed' : paymentStatus === 'attention' ? 'Setup payment received' : 'Payment status needs attention'}</h1>
       <p className="mt-5 text-sm leading-7 text-[#62665b]">{paymentMessage}</p>
       {paymentStatus === 'checking' && <button onClick={() => window.location.reload()} className="mt-8 rounded bg-[#262822] px-5 py-3 text-sm font-semibold text-white">Refresh payment status</button>}
-      {testPayment && paymentStatus === 'scheduled' && <div className="mt-8 rounded-lg bg-[#eef0e7] p-5"><p className="text-sm font-semibold">Test completed</p><p className="mt-2 text-sm leading-6 text-[#62665b]">The test setup payment was verified and the test subscription was created in Paystack Test Mode. No RouteHQ workspace has been activated and no live payment was made.</p></div>}
-      {!testPayment && (paymentStatus === 'scheduled' || paymentStatus === 'attention') && <div className="mt-8 rounded-lg bg-[#eef0e7] p-5">
+      {(paymentStatus === 'scheduled' || paymentStatus === 'attention') && <div className="mt-8 rounded-lg bg-[#eef0e7] p-5">
         <p className="text-sm font-semibold">Next step: submit your RouteHQ application</p>
         <p className="mt-2 text-sm leading-6 text-[#62665b]">Create your account in the RouteHQ app and submit your agency application. Our team will review the payment and application before granting workspace access.</p>
         <a href="https://app.routehq.cc.cd" className="mt-5 inline-flex min-h-12 items-center justify-between gap-6 rounded bg-[#f47721] px-5 text-sm font-semibold text-[#241b13]">Continue to RouteHQ <Arrow /></a>
