@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import ChangelogPage from './Changelog';
 
-const nav = [['Platform', '#platform'], ['How it works', '#how-it-works'], ['Websites', '#websites'], ['Pricing', '#pricing'], ['Contact', '#contact']];
+const nav = [['Platform', '#platform'], ['How it works', '#how-it-works'], ['Websites', '#websites'], ['Pricing', '#pricing'], ['Contact', '#contact'], ['Changelog', '#/changelog']];
 const capabilities = [
   ['leads', 'Leads & Customers', 'Capture inquiries automatically through your website or enter them manually. Follow up with people while keeping their records together, and convert them into customers as soon as they make their first payment. Attach their bookings and payments seamlessly, so no information gets lost.', 'Every person and their relationships tracked.'],
   ['packages', 'Packages & Bookings', "Attach bookings to customers and assign packages to those bookings, keeping every detail of the customer's journey together. Create packages, track changes and ensure your team always has the latest information.", 'The booking becomes the centre of the work.'],
@@ -178,6 +179,7 @@ function ProductStory() {
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  const [isChangelog, setIsChangelog] = useState(window.location.hash === '#/changelog');
   const [active, setActive] = useState<number | null>(0);
   const [plan, setPlan] = useState('Product Walkthrough');
   const [prepared, setPrepared] = useState(false);
@@ -188,6 +190,7 @@ export default function App() {
   const [paymentStatus, setPaymentStatus] = useState<null | 'checking' | 'scheduled' | 'attention' | 'error'>(null);
   const [paymentMessage, setPaymentMessage] = useState('');
   const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => { const updateRoute = () => setIsChangelog(window.location.hash === '#/changelog'); window.addEventListener('hashchange', updateRoute); return () => window.removeEventListener('hashchange', updateRoute); }, []);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('payment') !== 'return') return;
@@ -276,6 +279,7 @@ export default function App() {
       setPaymentBusy(false);
     }
   };
+  if (isChangelog) return <ChangelogPage />;
   if (paymentStatus) return <main className="grid min-h-screen place-items-center bg-[#f8f7f1] px-6 py-16 text-[#252b24]">
     <section className="w-full max-w-[620px] rounded-xl border border-[#d7dacd] bg-white p-8 shadow-sm md:p-12">
       <Logo />
